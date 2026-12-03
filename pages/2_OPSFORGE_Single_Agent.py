@@ -72,9 +72,13 @@ RISK_TERMS = ("production write", "send campaign", "delete", "erase", "payment",
 
 def route_task(task: str) -> str:
     lowered = task.lower()
-    scores = {name: sum(1 for word in words if word in lowered) for name, words in KEYWORDS.items()}
-    best = max(scores, key=scores.get)
-    return best if scores[best] else "RESEARCH"
+    # Domain-specific precedence prevents generic words such as "campaign"
+    # from overriding a more precise metric, CRM, or governance trigger.
+    priority = ["ANALYTICS GATE", "CRM OPS GATE", "GOVERNANCE V8", "AI DIGEST", "REEL TO PLAYBOOK", "FDE TRACKER", "CAMPAIGN QA"]
+    for name in priority:
+        if any(word in lowered for word in KEYWORDS[name]):
+            return name
+    return "RESEARCH"
 
 
 def build_record(task: str, playbook: str, assumptions: str) -> dict[str, Any]:
