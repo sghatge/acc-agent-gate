@@ -22,6 +22,8 @@
 
 **[⚡ OPSFORGE Unified Agent Workspace](https://sghatge.github.io/acc-agent-gate/opsforge/)** · explore Research, CRM Operations, Adobe Campaign QA and Marketing Analytics in one interactive synthetic-data showcase.
 
+**[⚙️ OPSFORGE Single Agent Workbench](https://share.streamlit.io/deploy?repository=sghatge%2Facc-agent-gate&branch=opsforge-single-agent-v2&mainModule=streamlit_app.py)** · add the branch as a Streamlit Community Cloud showcase to explore task routing, all eight playbooks, execution records, proof ledger and fail-closed controls.
+
 **A governance layer between AI agents and Adobe Campaign.**
 
 Adobe's CX Enterprise agentic tools now list Campaign Classic capabilities that include instance discovery, schema browsing, query execution, workflow control and SOAP/JS execution, reached through CX Enterprise Coworker rather than a standalone endpoint [1][2]. That is a big productivity unlock. It also means an eager agent is a few calls away from a full-table `DELETE`, a send without an unsubscribe link, or pausing your GDPR purge.
